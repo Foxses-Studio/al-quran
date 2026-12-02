@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A mushaf page: blue double frame with the border pattern, lines of text, and the red bookmark ribbon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#BFDDEB"
+        android:strokeColor="#3E7FA6"
+        android:strokeWidth="2.4"
+        android:pathData="M34,30h40v48h-40z" />
+    <path
+        android:fillColor="#7FB5CF"
+        android:pathData="M38,31.4l1,1l-1,1l-1,-1zM38,74.6l1,1l-1,1l-1,-1zM42,31.4l1,1l-1,1l-1,-1zM42,74.6l1,1l-1,1l-1,-1zM46,31.4l1,1l-1,1l-1,-1zM46,74.6l1,1l-1,1l-1,-1zM50,31.4l1,1l-1,1l-1,-1zM50,74.6l1,1l-1,1l-1,-1zM54,31.4l1,1l-1,1l-1,-1zM54,74.6l1,1l-1,1l-1,-1zM58,31.4l1,1l-1,1l-1,-1zM58,74.6l1,1l-1,1l-1,-1zM62,31.4l1,1l-1,1l-1,-1zM62,74.6l1,1l-1,1l-1,-1zM66,31.4l1,1l-1,1l-1,-1zM66,74.6l1,1l-1,1l-1,-1zM70,31.4l1,1l-1,1l-1,-1zM70,74.6l1,1l-1,1l-1,-1zM36.4,35l1,1l-1,1l-1,-1zM71.6,35l1,1l-1,1l-1,-1zM36.4,39l1,1l-1,1l-1,-1zM71.6,39l1,1l-1,1l-1,-1zM36.4,43l1,1l-1,1l-1,-1zM71.6,43l1,1l-1,1l-1,-1zM36.4,47l1,1l-1,1l-1,-1zM71.6,47l1,1l-1,1l-1,-1zM36.4,51l1,1l-1,1l-1,-1zM71.6,51l1,1l-1,1l-1,-1zM36.4,55l1,1l-1,1l-1,-1zM71.6,55l1,1l-1,1l-1,-1zM36.4,59l1,1l-1,1l-1,-1zM71.6,59l1,1l-1,1l-1,-1zM36.4,63l1,1l-1,1l-1,-1zM71.6,63l1,1l-1,1l-1,-1zM36.4,67l1,1l-1,1l-1,-1zM71.6,67l1,1l-1,1l-1,-1zM36.4,71l1,1l-1,1l-1,-1zM71.6,71l1,1l-1,1l-1,-1z" />
+    <path
+        android:fillColor="#FBF7EC"
+        android:strokeColor="#3E7FA6"
+        android:strokeWidth="1.2"
+        android:pathData="M39,35h30v38h-30z" />
+    <path
+        android:strokeColor="#C8D6DE"
+        android:strokeWidth="0.6"
+        android:pathData="M43,45.5H65M43,52.5H65M43,59.5H65M43,65.5H65" />
+    <path
+        android:strokeColor="#2A2A2A"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M43,42H52M55,42H65M43,49H47M50,49H65M43,56H58M61,56H65M43,63H50M53,63H65M49,69H59" />
+    <path
+        android:fillColor="#B0302A"
+        android:pathData="M61,24h6v26l-3,-3.5l-3,3.5z" />
+</vector>
