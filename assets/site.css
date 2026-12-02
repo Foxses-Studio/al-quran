@@ -1,0 +1,261 @@
+/* Al Quran — site styles. The brand is the app's mushaf page: cream paper, the
+   frame's blue double rule with its lozenge band, ruled lines, one red ribbon. */
+
+@font-face {
+  font-family: "IndoPak";
+  src: url("fonts/indopak.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --paper: #FBF7EC;
+  --paper-deep: #F3ECD9;
+  --ink: #141414;
+  --ink-soft: #2E2A22;
+  --muted: #6B6455;
+  --frame: #3E7FA6;
+  --frame-fill: #BFDDEB;
+  --motif: #7FB5CF;
+  --rule: rgba(85, 122, 140, 0.33);
+  --mark: #B0302A;
+
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --bangla: "Noto Serif Bengali", "Nirmala UI", serif;
+  --arabic: "IndoPak", "Traditional Arabic", serif;
+
+  --wrap: 1080px;
+  --wrap-wide: 1240px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.6 var(--serif);
+  font-optical-sizing: auto;
+}
+body:lang(bn), :lang(bn) body { font-family: var(--bangla); font-size: 17px; line-height: 1.75; }
+img { max-width: 100%; display: block; }
+a { color: var(--frame); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--frame); outline-offset: 3px; }
+h1, h2 { text-wrap: balance; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.wrap.wide { max-width: var(--wrap-wide); }
+.ar { font-family: var(--arabic); direction: rtl; font-weight: normal; }
+
+/* The mushaf border band: light blue, a fine rule on each edge, lozenges along it. */
+.band {
+  height: 16px;
+  border-top: 1.5px solid var(--frame);
+  border-bottom: 1.5px solid var(--frame);
+  background-color: var(--frame-fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='13'%3E%3Cpath d='M9 3.5L12 6.5L9 9.5L6 6.5Z' fill='%237FB5CF'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: 0 center;
+}
+
+/* Header */
+.top { display: flex; align-items: center; gap: 24px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.top nav { margin-left: auto; display: flex; gap: 22px; font-size: 16px; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
+
+/* Hero: the words, then the open mushaf — the right page first, as an Arabic book opens. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 56px) 0 clamp(56px, 7vw, 104px);
+}
+.title-ar { font-size: clamp(48px, 6vw, 76px); line-height: 1.25; margin: 0 0 6px; text-align: left; }
+.hero h1 {
+  font-size: clamp(32px, 3.9vw, 52px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+}
+:lang(bn) .hero h1 { letter-spacing: 0; line-height: 1.35; }
+.lead { font-size: clamp(18px, 1.5vw, 20px); color: var(--ink-soft); max-width: 30em; margin: 0 0 28px; }
+
+/* Before launch: a quiet note, not a button that does nothing. */
+.soon { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--frame); font-weight: 600; font-size: 17px; }
+.soon svg, .play svg { width: 18px; height: 18px; flex: none; }
+/* After launch: the one primary action. */
+.play {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 14px 22px; margin: 0 0 14px;
+  background: var(--frame); color: var(--paper); text-decoration: none; font-weight: 600;
+  border: 1.5px solid var(--frame); outline: 1px solid var(--frame); outline-offset: 3px;
+}
+.play:hover { background: #2F6688; color: var(--paper); }
+.aside { font-size: 15px; color: var(--muted); margin: 0; }
+
+.spread {
+  position: relative;
+  display: flex;
+  flex-direction: row-reverse;
+  margin: 0;
+  padding: 10px;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule);
+}
+.spread .pg, .spread .pg-wrap { width: 50%; }
+.spread img { height: auto; }
+.pg-wrap { position: relative; display: block; }
+.pg-wrap .pg { width: 100%; }
+/* The fold between the pages: a soft shade, as a bound book has. */
+.spread::after {
+  content: "";
+  position: absolute;
+  top: 10px; bottom: 10px; left: 50%;
+  width: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(80, 64, 32, 0) 0%, rgba(80, 64, 32, 0.12) 50%, rgba(80, 64, 32, 0) 100%);
+  pointer-events: none;
+}
+/* The reading mark: the one red in the design, as in the app. Hangs from above the
+   left page and ends on its frame — never over the text. */
+.ribbon {
+  position: absolute;
+  top: -44px;
+  right: 22%;
+  width: 18px;
+  height: 66px;
+  background: var(--mark);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+/* Sections */
+section { padding: clamp(56px, 7vw, 96px) 0; }
+.kicker { font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--frame); margin: 0 0 10px; }
+:lang(bn) .kicker { letter-spacing: 0; text-transform: none; font-size: 15px; }
+h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.18; font-weight: 600; margin: 0 0 16px; max-width: 24ch; }
+:lang(bn) h2 { line-height: 1.4; }
+.intro { color: var(--ink-soft); max-width: 40em; margin: 0 0 44px; }
+
+/* Three ways: each "plate" is framed like a mushaf page. */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+.way { margin: 0; }
+.plate {
+  border: 1.5px solid var(--frame);
+  outline: 1px solid var(--frame);
+  outline-offset: 4px;
+  background: var(--paper);
+  height: 300px;
+  overflow: hidden;
+  margin: 5px;
+}
+.plate.page-crop img { width: 100%; height: auto; }
+.plate.flow { padding: 18px 20px; }
+/* Right-aligned, not justified: browsers stretch Arabic words apart. Four whole lines. */
+.plate.flow p {
+  font-size: 34px; line-height: 1.75; margin: 0; text-align: right;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+}
+.plate.meaning { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.plate.meaning .ref { font: 13px/1 var(--serif); color: var(--frame); }
+.plate.meaning .ar { font-size: 25px; line-height: 1.7; text-align: right; margin: 0; }
+.plate.meaning .tr {
+  font-size: 15px; line-height: 1.55; border-top: 1px solid var(--rule); padding-top: 10px; margin: 0;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
+.way figcaption { margin: 16px 5px 0; }
+.way figcaption b { display: block; font-size: 19px; margin-bottom: 4px; }
+.way figcaption span { color: var(--muted); font-size: 16px; }
+
+/* Find and return: the app's own surah list, set like a phone screen. */
+.find { background: var(--paper-deep); }
+.find-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.find-text p { color: var(--ink-soft); max-width: 30em; }
+.find-text p b { color: var(--ink); }
+.phone-list {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 18px 18px 6px;
+  max-width: 430px;
+  width: 100%;
+  justify-self: center;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+.phone-list .ar { font-size: 22px; line-height: 1.4; white-space: nowrap; }
+.resume {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; margin: 0 0 8px;
+  /* As the app's card: outer rule, light blue band, fine inner rule, paper inside. */
+  border: 1.5px solid var(--frame);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 6px var(--frame-fill), inset 0 0 0 7px var(--frame);
+}
+.resume .rib svg { width: 14px; height: 26px; display: block; }
+.nm { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.nm b { font-size: 15px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone-list ul { list-style: none; margin: 0; padding: 0; }
+.phone-list li { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--rule); }
+.phone-list li:last-child { border-bottom: 0; }
+.loz { position: relative; width: 36px; height: 36px; flex: none; display: grid; place-items: center; }
+.loz svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.loz b { position: relative; font-size: 11px; font-weight: 400; color: var(--frame); }
+.arn { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.arn > span:last-child { font-size: 11.5px; color: var(--muted); }
+
+/* Facts, set on ruled lines like the page itself. */
+.facts { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 72px); }
+.facts ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.facts li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.facts li b { font-weight: 600; }
+.facts li span { color: #3B362C; }
+
+.sources { font-size: 15px; color: var(--muted); max-width: 46em; }
+.sources p { margin: 0 0 8px; }
+section:has(.sources) { padding-top: 0; }
+
+/* Footer */
+footer { padding: 28px 0 40px; font-size: 15px; color: var(--muted); }
+footer .row { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; }
+footer .row a { color: var(--muted); }
+footer .row .grow { margin-right: auto; }
+
+/* Long text pages (privacy, terms) */
+.doc { max-width: 720px; padding: clamp(24px, 4vw, 48px) 0 64px; }
+.doc h1 { font-size: clamp(30px, 3.4vw, 40px); line-height: 1.2; font-weight: 600; margin: 0 0 6px; }
+.doc .meta { color: var(--muted); font-size: 15px; margin: 0 0 28px; }
+.doc h2 { font-size: 21px; margin: 34px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); max-width: none; }
+.doc p, .doc li { color: #2A261F; }
+.doc .bn { font-family: var(--bangla); margin-top: 56px; }
+
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-text { max-width: 640px; }
+  .spread { margin-top: 36px; }
+}
+@media (max-width: 860px) {
+  .ways { grid-template-columns: 1fr; }
+  .plate { height: auto; max-height: 360px; }
+  .find-grid { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+}
+/* Phones: one page, not a spread. */
+@media (max-width: 640px) {
+  .spread { padding: 0; background: none; border: 0; max-width: 400px; }
+  .spread::after, .spread .pg-right { display: none; }
+  .spread .pg-wrap { width: 100%; }
+}
+@media (max-width: 520px) {
+  body { font-size: 17px; }
+  .top { flex-wrap: wrap; gap: 10px 18px; }
+  .top nav { margin-left: 0; gap: 18px; }
+  .plate.flow p { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
