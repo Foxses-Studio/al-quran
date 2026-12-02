@@ -14,7 +14,7 @@ updated: 2026-12-01
 | | |
 |---|---|
 | Phase | 1.1 — অর্থ mode ও কালো দাগ ঠিক; phone-এ পরীক্ষা বাকি |
-| Repo | `D:\Foxses Studio\quran` (git নেই এখনো) |
+| Repo | `D:\Foxses Studio\quran` · github.com/Foxses-Studio/al-quran (private রাখতে হবে, branch main) |
 | Stack | Kotlin, plain Views, Gradle 8.7 Docker build |
 | পরবর্তী milestone | phone-এ পরীক্ষা |
 
