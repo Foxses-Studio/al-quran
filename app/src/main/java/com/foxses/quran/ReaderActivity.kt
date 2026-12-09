@@ -23,8 +23,10 @@ import android.widget.Toast
 class ReaderActivity : Activity() {
     companion object {
         const val EXTRA_PAGE = "page"
-        fun open(context: Context, page: Int) =
-            context.startActivity(Intent(context, ReaderActivity::class.java).putExtra(EXTRA_PAGE, page))
+        const val EXTRA_KHATAM = "khatam"
+        /** [khatam]: opened from the khatam page, so marks made here move the khatam. */
+        fun open(context: Context, page: Int, khatam: Boolean = false) =
+            context.startActivity(Intent(context, ReaderActivity::class.java).putExtra(EXTRA_PAGE, page).putExtra(EXTRA_KHATAM, khatam))
     }
 
     private lateinit var pager: PagerView
@@ -44,7 +46,7 @@ class ReaderActivity : Activity() {
         gravity = Gravity.CENTER
         contentDescription = if (delta > 0) Lang.t("অক্ষর বড়", "Larger letters") else Lang.t("অক্ষর ছোট", "Smaller letters")
         isClickable = true
-        background = getDrawable(android.R.drawable.list_selector_background)
+        background = Theme.press(context)
         setOnClickListener {
             if (!ready) return@setOnClickListener
             val me = this@ReaderActivity
@@ -67,6 +69,11 @@ class ReaderActivity : Activity() {
     private var currentPage = 1
     private var barsShown = true
     private var ready = false
+    /** Reading the running khatam (opened from the khatam page). */
+    private val khatamSession: Boolean get() = intent.getBooleanExtra(EXTRA_KHATAM, false) && Khatam.active(this)
+
+    /** The mark this reader shows and moves: the khatam's, or the everyday one. */
+    private fun shownMark(): Mark? = if (khatamSession) Khatam.mark(this) else Bookmark.get(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -122,7 +129,7 @@ class ReaderActivity : Activity() {
 
     private fun applyMode() {
         for ((m, tab) in modeTabs) styleTab(tab, m == mode)
-        val mark = Bookmark.get(this)
+        val mark = shownMark()
         if (mode == Mode.ARABIC && !largeArabic()) {
             meaning.visibility = View.INVISIBLE
             pager.visibility = View.VISIBLE
@@ -150,7 +157,7 @@ class ReaderActivity : Activity() {
         val n = currentPage + if (next) 1 else -1
         if (n !in 1..Mushaf.PAGE_COUNT) return
         currentPage = n
-        showText(n, Bookmark.get(this))
+        showText(n, shownMark())
         updateBars()
     }
 
@@ -163,7 +170,7 @@ class ReaderActivity : Activity() {
         addView(IconView(context, IconView.Kind.BACK, Theme.INK).apply {
             contentDescription = Lang.t("ফিরে যান", "Back")
             isClickable = true
-            background = context.getDrawable(android.R.drawable.list_selector_background)
+            background = Theme.press(context)
             setOnClickListener { finish() }
         }, LinearLayout.LayoutParams(dp(48), dp(48)))
 
@@ -181,16 +188,16 @@ class ReaderActivity : Activity() {
             isClickable = true
             minimumHeight = dp(48)
             setPadding(dp(6), 0, dp(12), 0)
-            background = context.getDrawable(android.R.drawable.list_selector_background)
+            background = Theme.press(context)
             addView(IconView(context, IconView.Kind.RIBBON, Theme.MARK), LinearLayout.LayoutParams(dp(28), dp(28)))
             addView(TextView(context).apply {
-                text = Lang.t("এই পৃষ্ঠায় চিহ্ন", "Mark this page")
+                text = if (khatamSession) Lang.t("খতম: এ পৃষ্ঠা পর্যন্ত", "Khatam: up to here") else Lang.t("এই পৃষ্ঠায় চিহ্ন", "Mark this page")
                 setTextColor(Theme.INK)
                 textSize = 14f
             })
             setOnClickListener {
                 if (!ready) return@setOnClickListener
-                putMark(currentPage, Mushaf.page(currentPage).nearestTextLine(1))
+                putMark(currentPage, Mushaf.page(currentPage).nearestTextLine(1), Khatam.lastTextLine(currentPage))
             }
         }, LinearLayout.LayoutParams(-2, -2))
     }
@@ -270,7 +277,8 @@ class ReaderActivity : Activity() {
             landscape -> Lang.t("উপর-নিচে সরিয়ে পড়ুন · লাইনে চেপে ধরলে চিহ্ন", "Scroll up and down · hold a line to mark it")
             else -> Lang.t("অক্ষর আরও বড়: অ+ · লাইনে চেপে ধরলে চিহ্ন", "Larger letters: A+ · hold a line to mark it")
         }
-        pageInfo.text = "${Lang.t("পৃষ্ঠা", "Page")} ${Lang.num(currentPage)} / ${Lang.num(Mushaf.PAGE_COUNT)} · ${Lang.t("পারা", "Juz")} ${Lang.num(page.juz)} · $hint"
+        val khatam = if (khatamSession) Lang.t("খতম ${Lang.num(Khatam.percent(this))}% · ", "Khatam ${Khatam.percent(this)}% · ") else ""
+        pageInfo.text = "$khatam${Lang.t("পৃষ্ঠা", "Page")} ${Lang.num(currentPage)} / ${Lang.num(Mushaf.PAGE_COUNT)} · ${Lang.t("পারা", "Juz")} ${Lang.num(page.juz)} · $hint"
     }
 
     private fun showBars(show: Boolean) {
@@ -287,12 +295,42 @@ class ReaderActivity : Activity() {
         }
     }
 
-    private fun putMark(page: Int, line: Int) {
+    private fun setReadingMark(page: Int, line: Int) {
         val mark = Mark(page, line)
         Bookmark.set(this, mark)
         if (mode == Mode.ARABIC && !largeArabic()) pager.setMark(mark) else showText(currentPage, mark)
         window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
         Toast.makeText(this, Lang.t("চিহ্ন রাখা হলো — পৃষ্ঠা ${Theme.bangla(page)}, লাইন ${Theme.bangla(line)}", "Marked — page $page, line $line"), Toast.LENGTH_SHORT).show()
+    }
+
+    /**
+     * A mark on [page], [line]. Opened from the khatam page, the reader is reading the
+     * khatam, so the mark is the khatam's (no question asked); opened anywhere else it
+     * is the everyday reading mark, and the khatam is left alone.
+     * [khatamLine] is used when the whole page is marked from the top bar.
+     */
+    private fun putMark(page: Int, line: Int, khatamLine: Int = line) {
+        if (khatamSession) setKhatamMark(page, khatamLine) else setReadingMark(page, line)
+    }
+
+    private fun setKhatamMark(page: Int, line: Int) {
+        val done = Khatam.setMark(this, Mark(page, line))
+        val shown = Khatam.mark(this)
+        if (mode == Mode.ARABIC && !largeArabic()) pager.setMark(shown) else showText(currentPage, shown)
+        window.decorView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+        updateBars()
+        if (done) {
+            val n = Khatam.completed(this)
+            android.app.AlertDialog.Builder(this, android.R.style.Theme_Material_Light_Dialog_Alert)
+                .setTitle(Lang.t("খতম সম্পূর্ণ — মাশাআল্লাহ", "Khatam complete — MashaAllah"))
+                .setMessage(Lang.t(
+                    "আপনি পুরো কুরআন পড়ে শেষ করেছেন। এটা আপনার ${Theme.bangla(n)} নম্বর খতম।",
+                    "You have read the whole Quran. This is khatam number $n."))
+                .setPositiveButton(Lang.t("আলহামদুলিল্লাহ", "Alhamdulillah"), null)
+                .show()
+        } else {
+            Toast.makeText(this, Lang.t("খতম: ${Theme.bangla(Khatam.percent(this))}% পড়া হলো", "Khatam: ${Khatam.percent(this)}% read"), Toast.LENGTH_SHORT).show()
+        }
     }
 
     private fun dp(v: Int) = Theme.dp(this, v)

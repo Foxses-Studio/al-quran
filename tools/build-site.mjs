@@ -43,7 +43,7 @@ const esc = (s) => s.replace(/&(?!nbsp;)/g, "&amp;").replace(/</g, "&lt;").repla
 // The app logo, small, beside the name.
 const MARK = (root) => `<img src="${root}assets/img/logo-128.png" width="44" height="44" alt="">`;
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
-const LOZENGE = `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1L43 22L22 43L1 22Z" fill="#BFDDEB" stroke="#3E7FA6" stroke-width="1.2"/><path d="M22 5.6L38.4 22L22 38.4L5.6 22Z" fill="#FBF7EC" stroke="#3E7FA6" stroke-width=".6"/></svg>`;
+const LOZENGE = `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1L43 22L22 43L1 22Z" fill="#EDE0B8" stroke="#0F5C34" stroke-width="1.2"/><path d="M22 5.6L38.4 22L22 38.4L5.6 22Z" fill="#FBF7EC" stroke="#0F5C34" stroke-width=".6"/></svg>`;
 const RIBBON = `<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M0 0h12v22l-6-5-6 5z" fill="#B0302A"/></svg>`;
 
 const T = {

@@ -20,7 +20,7 @@ updated: 2026-12-01
 | Personality | শান্ত, পরিচিত, শ্রদ্ধাশীল — app নয়, বই |
 | Design principle 1 | পৃষ্ঠা = কাগজের পৃষ্ঠা। কোনো card, shadow, gradient পৃষ্ঠার ওপর নয় |
 | Design principle 2 | Chrome (bar, বোতাম) লুকানো থাকে; ট্যাপে আসে |
-| Design principle 3 | তালিকা screen-ও একই কাগজ ও নীল-ফ্রেমের ভাষায় |
+| Design principle 3 | তালিকা screen-ও একই কাগজ ও ফ্রেমের ভাষায়। 2.3 থেকে ফ্রেম logo-র সবুজ-সোনালি (নিচের লেখায় "নীল" মানে এখন সবুজ রেখা / সোনালি ফিতা) |
 
 ## Color Palette (ছবি থেকে মেপে)
 
@@ -28,9 +28,9 @@ updated: 2026-12-01
 // Theme.kt
 const val PAPER        = 0xFFFBF7EC.toInt() // ক্রিম কাগজ
 const val INK          = 0xFF141414.toInt() // কালি
-const val FRAME_LINE   = 0xFF3E7FA6.toInt() // ফ্রেমের গাঢ় নীল রেখা
-const val FRAME_FILL   = 0xFFBFDDEB.toInt() // ফ্রেমের হালকা নীল ফিতা
-const val FRAME_MOTIF  = 0xFF7FB5CF.toInt() // ফিতার নকশা
+const val FRAME_LINE   = 0xFF0F5C34.toInt() // logo-র গাঢ় সবুজ: রেখা, বোতাম (2.3; আগে নীল #3E7FA6)
+const val FRAME_FILL   = 0xFFEDE0B8.toInt() // হালকা সোনালি ফিতা (আগে হালকা নীল)
+const val FRAME_MOTIF  = 0xFFB8963E.toInt() // logo-র সোনালি: ফিতার রম্বস
 const val RULE         = 0x55557A8C         // লাইনের মাঝের hairline
 const val MARK         = 0xFFB0302A.toInt() // bookmark ফিতা (লাল সুতো)
 const val MARK_TINT    = 0x22E0A800         // bookmark লাইনের highlight
@@ -88,6 +88,10 @@ v1-এ শুধু কাগজ (light)। Dark পৃষ্ঠা Optional fea
 | App icon / logo (2.2) | Shahriar-এর logo (docs/play-store/logo-source.png): সবুজ অলংকৃত বৃত্ত, রেহালের উপর খোলা কুরআন, القرآن الكريم, THE HOLY QURAN। Launcher-এ adaptive icon-এর background bitmap, safe circle-এর ভেতরে ছোট করে; ভাষা বাছাই screen-এ logo_art.png |
 | Language chooser | প্রথমবার: মাঝখানে মুসহাফ-পৃষ্ঠা emblem, القرآن الكريم, "ভাষা বেছে নিন · Choose your language", দুটো পূর্ণ-প্রস্থ নীল-রেখার বোতাম (বাংলা / English) |
 | Language switch | শিরোনাম القرآن الكريم-এর একই লাইনে শুরুতে: নীল globe icon + অন্য ভাষার নাম, border নেই (1.9) |
+| Tabs (2.4) | তালিকার নিচে দুই tab, শুধু লেখা: সূরা · খতম; বাছাই করাটা সবুজ bold, উপরে ছোট সবুজ রেখা; উপরে hairline। back দিলে খতম থেকে সূরায় |
+| Khatam page (2.4) | আলাদা পাতা। না চললে: শিরোনাম, তিন ধাপের ব্যাখ্যা (রম্বসে নম্বর), সবুজ "খতম শুরু করুন" বোতাম। চললে: বড় সবুজ %, ১২dp ফিতা (সোনালি, পড়া অংশ সবুজ, ডান থেকে), পৃষ্ঠা·লাইন, "যেখানে থেমেছেন, সেখান থেকে পড়ুন" বোতাম, সংখ্যার সারি (পারা, সূরা শেষ, বাকি পৃষ্ঠা, শুরু·দিন, সম্পূর্ণ খতম), "খতম বন্ধ করুন", তারপর ১১৪ সূরা খতমের অগ্রগতিসহ। সূরা tab-এ কোনো খতম-চিহ্ন নেই |
+| Khatam reading (2.5) | খতম পাতা থেকে খোলা reader: উপরের বোতাম "খতম: এ পৃষ্ঠা পর্যন্ত", নিচে "খতম ৩২% · …", পাতায় খতমের চিহ্ন; লাইনে চেপে ধরলে সরাসরি খতম। সূরা tab থেকে খোলা reader-এ খতমের কিছু দেখায় না |
+| Touch feedback (2.4) | সবখানে সবুজ ripple (#260F5C34); system-এর হলুদ selector বাদ। চিহ্নিত লাইন/আয়াত হালকা সবুজ |
 | Surah row (1.9) | বাঁয়ে ৪৪dp রম্বস (ফ্রেমের নকশা: হালকা নীল ফিতা, কাগজ-রঙা মাঝ, দুই সরু রেখা) ভেতরে নম্বর; মাঝে নাম 16sp bold + অর্থ · আয়াত 13sp; ডানে আরবি নাম 23sp, নিচে পৃষ্ঠা · মক্কী/মাদানী 12sp; প্রতিটা লাইন এক লাইনে (ellipsize) |
 | Large Arabic (flow) | কাগজের উপর ডানে-সাজানো justified অনুচ্ছেদ, line spacing ১.৩, আয়াত-গোল লাইনের ভেতরে, bookmark আয়াতে হলুদ আভা |
 | Mode strip | নিচের bar-এ তিন ভাগের ফিতা, নীল রেখা; বাছাই করা অংশ নীল ভরাট, কাগজ-রঙা লেখা |

@@ -117,7 +117,7 @@ class MeaningView(
                 group.add(v)
                 val from = text.length
                 text.append(v.arabic)
-                if (i == markedIndex) text.setSpan(BackgroundColorSpan(0x44E0A800), from, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                if (i == markedIndex) text.setSpan(BackgroundColorSpan(Theme.MARK_TEXT_TINT), from, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 i++
             }
             list.addView(paragraph(text, group, starts, sizeSp))

@@ -77,6 +77,9 @@ phone-এ পরীক্ষা · দরকার হলে text size/ink ঠ�
 | A25 | Website v2: hero = খোলা মুসহাফ (পৃ. ২০৯ ডানে, ২১০ বামে, মাঝে ভাঁজ); "শীঘ্রই" box-এর বদলে শান্ত লেখা (চাপা যায় না এমন button নয়); নতুন section — app-এর আসল সূরা তালিকা (data থেকে) | Shahriar: "design aro better" | Shahriar / Claude |
 | A24 | Website alquran.foxses.com: static HTML/CSS, nginx Docker, Coolify; app-এর brand (কাগজ, ফ্রেম, রম্বস band, ফিতা); "Coming soon" যতদিন Play-তে নেই | Shahriar: পুরো website, domain দেবেন | Shahriar |
 | A26 | App-এর তালিকার নিচের উৎস/credit লেখা সরানো; প্রথমবারের ভাষা বাছাই screen-এ website-এর link (browser-এ খোলে, internet permission লাগে না); সব credit website-এর /credits/ পাতায় | Shahriar (2026-12-09): "আমি তাদের সাথে কথা বলছি" | Shahriar |
+| A31 | 2.5: খতমে প্রশ্ন নেই — খতম পাতা থেকে খোলা reader-এ চিহ্ন = খতমের চিহ্ন (লাল ফিতাও খতমের জায়গায়); সূরা tab থেকে খোলা reader-এ চিহ্ন = সাধারণ চিহ্ন | Shahriar | Shahriar |
+| A30 | 2.4: খতম আলাদা পাতায় (নিচে সূরা/খতম tab), সূরা তালিকা পরিষ্কার; হলুদ চাপ-রং বাদ, সবুজ ripple; scanner-এ পুরনো icon = ফোনের scanner-এর cache (APK-তে শুধু নতুন logo) | Shahriar | Shahriar |
+| A29 | খতম (2.3) নিজে চালু করতে হয়: "খতম শুরু করুন" → খতমের আলাদা চিহ্ন (পৃষ্ঠা+লাইন); % = ঐ লাইন পর্যন্ত মোট লেখা-লাইনের অংশ; খতম চলাকালে চিহ্ন দিলে বাছাই: খতম নাকি শুধু চিহ্ন; খতম ছাড়া কিছু গোনা হয় না (১০ সেকেন্ডে নিজে-গোনা বাতিল, Shahriar-এর কথায়) | Shahriar | Shahriar |
 | A28 | Website feedback form → Discord webhook via nginx njs relay; webhook only in Coolify env DISCORD_WEBHOOK (2026-12-09) | Shahriar | Claude |
 | A27 | Logo = Shahriar-এর দেওয়া ছবি (2026-12-09); Claude-এর আঁকা পৃষ্ঠা/রেহাল vector logo বাদ | Shahriar | Shahriar |
 | A18 | বড় অক্ষর: পাতলা margin + ৬৫-percentile; landscape = পৃষ্ঠা প্রস্থ×১.৫৫ ও scroll; অর্থ mode-এ অ−/অ+ | মুসহাফের ১৬ লাইন ভাঙা যায় না, তাই প্রস্থই সীমা | Shahriar (চাহিদা), Claude (উপায়) |

@@ -30,6 +30,8 @@ import android.widget.TextView
 class MainActivity : Activity() {
     private lateinit var list: ListView
     private lateinit var resume: FrameLayout
+    private lateinit var surahPage: FrameLayout
+    private lateinit var khatamPage: KhatamPage
     private lateinit var empty: TextView
     private val adapter = SurahAdapter()
     private var surahs: List<Surah> = emptyList()
@@ -55,7 +57,7 @@ class MainActivity : Activity() {
             divider = null
             setBackgroundColor(Theme.PAPER)
             isVerticalScrollBarEnabled = false
-            selector = getDrawable(android.R.drawable.list_selector_background)
+            selector = Theme.press(context)
         }
         list.addHeaderView(buildHeader(), null, false)
         resume = FrameLayout(this)
@@ -80,7 +82,7 @@ class MainActivity : Activity() {
 
         searchBar = buildSearch()
         searchButton = buildSearchButton()
-        val root = FrameLayout(this).apply {
+        surahPage = FrameLayout(this).apply {
             setBackgroundColor(Theme.PAPER)
             addView(list, FrameLayout.LayoutParams(-1, -1))
             addView(searchBar, FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM))
@@ -88,16 +90,36 @@ class MainActivity : Activity() {
                 setMargins(0, 0, dp(20), dp(24))
             })
         }
+        khatamPage = KhatamPage(this).apply { visibility = View.GONE }
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Theme.PAPER)
+            addView(FrameLayout(context).apply {
+                addView(surahPage, FrameLayout.LayoutParams(-1, -1))
+                addView(khatamPage, FrameLayout.LayoutParams(-1, -1))
+            }, LinearLayout.LayoutParams(-1, 0, 1f))
+            addView(buildNav(), LinearLayout.LayoutParams(-1, -2))
+        }
+        showTab(0)
         setContentView(if (surahs.isEmpty()) errorView() else root)
         Edge.apply(this, if (surahs.isEmpty()) window.decorView.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) else root)
 
-        // Warm the page data while the reader picks a surah.
-        Thread { runCatching { Mushaf.load(this) } }.start()
+        // Warm the page data while the reader picks a surah; the khatam page needs it for its numbers.
+        Thread {
+            runCatching { Mushaf.load(this) }
+            runOnUiThread { if (!isFinishing && tab == 1) khatamPage.render() }
+        }.start()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::resume.isInitialized) renderResume()
+        if (::resume.isInitialized) refresh()
+    }
+
+    /** The resume card and, if open, the khatam page, after a return from the reader. */
+    private fun refresh() {
+        renderResume()
+        if (tab == 1) khatamPage.render()
     }
 
     /**
@@ -133,8 +155,8 @@ class MainActivity : Activity() {
                 setTextColor(Theme.FRAME_LINE)
                 gravity = Gravity.CENTER
                 isClickable = true
-                background = FrameDrawable(thin = true)
-                foreground = getDrawable(android.R.drawable.list_selector_background)
+                background = FrameDrawable(context, thin = true)
+                foreground = Theme.press(context)
                 setOnClickListener {
                     Lang.set(this@MainActivity, english)
                     recreate()
@@ -150,7 +172,7 @@ class MainActivity : Activity() {
             setLineSpacing(0f, 1.3f)
             setPadding(dp(12), dp(14), dp(12), dp(14))
             isClickable = true
-            background = context.getDrawable(android.R.drawable.list_selector_background)
+            background = Theme.press(context)
             paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
             contentDescription = "Visit our website alquran.foxses.com"
             setOnClickListener { openWebsite() }
@@ -176,7 +198,7 @@ class MainActivity : Activity() {
                 setPadding(dp(8), 0, dp(12), 0)
                 minimumHeight = dp(44)
                 isClickable = true
-                background = context.getDrawable(android.R.drawable.list_selector_background)
+                background = Theme.press(context)
                 contentDescription = Lang.t("Switch to English", "বাংলায় দেখুন")
                 addView(IconView(context, IconView.Kind.GLOBE, Theme.FRAME_LINE), LinearLayout.LayoutParams(dp(24), dp(24)))
                 addView(TextView(context).apply {
@@ -249,7 +271,11 @@ class MainActivity : Activity() {
     /** Android 8–12: the back button closes the search. */
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (::searchBar.isInitialized && searchBar.visibility == View.VISIBLE) closeSearch() else super.onBackPressed()
+        when {
+            ::searchBar.isInitialized && searchBar.visibility == View.VISIBLE -> closeSearch()
+            tab == 1 -> showTab(0)
+            else -> super.onBackPressed()
+        }
     }
 
     /** The search bar at the bottom, just above the keyboard; hidden until the button is tapped. */
@@ -275,7 +301,7 @@ class MainActivity : Activity() {
         val close = IconView(context, IconView.Kind.CLOSE, Theme.MUTED).apply {
             contentDescription = Lang.t("খোঁজা বন্ধ করুন", "Close search")
             isClickable = true
-            background = context.getDrawable(android.R.drawable.list_selector_background)
+            background = Theme.press(context)
             setOnClickListener { closeSearch() }
         }
         field.addTextChangedListener(object : TextWatcher {
@@ -309,6 +335,69 @@ class MainActivity : Activity() {
         list.setSelection(0)
     }
 
+    /**
+     * Two tabs along the bottom: সূরা (the list) and খতম (its own page). Text only,
+     * the chosen one in green with a short green rule above it.
+     */
+    private fun buildNav(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        background = android.graphics.drawable.LayerDrawable(arrayOf(
+            android.graphics.drawable.ColorDrawable(Theme.RULE),
+            android.graphics.drawable.ColorDrawable(Theme.PAPER),
+        )).apply { setLayerInset(1, 0, 1, 0, 0) }
+        for ((i, label) in listOf(Lang.t("সূরা", "Surahs"), Lang.t("খতম", "Khatam")).withIndex()) {
+            val tab = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                isClickable = true
+                background = Theme.press(context)
+                contentDescription = label
+                addView(View(context), LinearLayout.LayoutParams(dp(28), dp(3)))
+                addView(TextView(context).apply {
+                    text = label
+                    textSize = 15f
+                    gravity = Gravity.CENTER
+                    setPadding(0, dp(10), 0, dp(12))
+                })
+                setOnClickListener { showTab(i) }
+            }
+            tabs += tab
+            addView(tab, LinearLayout.LayoutParams(0, -2, 1f))
+        }
+    }
+
+    private val tabs = ArrayList<LinearLayout>()
+    private var tab = 0
+    private var tabBack: Any? = null
+
+    private fun showTab(i: Int) {
+        tab = i
+        if (i == 1 && searchBar.visibility == View.VISIBLE) closeSearch()
+        surahPage.visibility = if (i == 0) View.VISIBLE else View.GONE
+        khatamPage.visibility = if (i == 1) View.VISIBLE else View.GONE
+        if (i == 1) { khatamPage.render(); khatamPage.scrollTo(0, 0) }
+        tabs.forEachIndexed { n, t ->
+            val on = n == i
+            t.getChildAt(0).setBackgroundColor(if (on) Theme.FRAME_LINE else 0)
+            (t.getChildAt(1) as TextView).apply {
+                setTextColor(if (on) Theme.FRAME_LINE else Theme.MUTED)
+                setTypeface(null, if (on) Typeface.BOLD else Typeface.NORMAL)
+            }
+            t.isSelected = on
+        }
+        // Android 13+: the back gesture on the khatam tab returns to the surah list.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (i == 1 && tabBack == null) {
+                val cb = OnBackInvokedCallback { showTab(0) }
+                onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, cb)
+                tabBack = cb
+            } else if (i == 0) {
+                (tabBack as? OnBackInvokedCallback)?.let { onBackInvokedDispatcher.unregisterOnBackInvokedCallback(it) }
+                tabBack = null
+            }
+        }
+    }
+
     private fun renderResume() {
         resume.removeAllViews()
         val mark = Bookmark.get(this) ?: return
@@ -317,9 +406,9 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(16), dp(14), dp(12), dp(14))
-            background = FrameDrawable()
+            background = FrameDrawable(this@MainActivity)
             isClickable = true
-            foreground = getDrawable(android.R.drawable.list_selector_background)
+            foreground = Theme.press(context)
             contentDescription = Lang.t("যেখানে থেমেছিলেন: পৃষ্ঠা ${mark.page}", "Continue reading: page ${mark.page}")
             setOnClickListener { ReaderActivity.open(this@MainActivity, mark.page) }
         }
@@ -370,135 +459,10 @@ class MainActivity : Activity() {
         override fun getItemId(position: Int) = shown[position].id.toLong()
 
         override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-            val row = (convertView as? SurahRow) ?: SurahRow()
+            val row = (convertView as? SurahRow) ?: SurahRow(this@MainActivity, khatam = false)
             row.bind(shown[position])
             return row
         }
-    }
-
-    /**
-     * One surah: the number in a lozenge (the motif of the mushaf's border), the name
-     * with its meaning and ayah count, and on the right the Arabic name with the page
-     * and Makki/Madani. Every line stays one line. A ruled line underneath.
-     */
-    private inner class SurahRow : LinearLayout(this@MainActivity) {
-        private val number = TextView(context).apply {
-            textSize = 12f
-            setTextColor(Theme.FRAME_LINE)
-            gravity = Gravity.CENTER
-            background = Lozenge()
-        }
-        private val name = oneLine(16f, Theme.INK).apply { setTypeface(typeface, Typeface.BOLD) }
-        private val facts = oneLine(13f, Theme.MUTED)
-        private val arabic = TextView(context).apply {
-            typeface = Theme.quran(context)
-            textSize = 23f
-            setTextColor(Theme.INK)
-            gravity = Gravity.RIGHT
-            maxLines = 1
-        }
-        private val where = oneLine(12f, Theme.MUTED).apply { gravity = Gravity.END }
-        private val rule = Paint().apply { color = Theme.RULE; strokeWidth = 1f }
-
-        init {
-            orientation = HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            minimumHeight = dp(72)
-            setPadding(dp(16), dp(10), dp(20), dp(10))
-            setWillNotDraw(false)
-            addView(number, LayoutParams(dp(44), dp(44)))
-            addView(LinearLayout(context).apply {
-                orientation = VERTICAL
-                setPadding(dp(14), 0, dp(10), 0)
-                addView(name)
-                addView(facts)
-            }, LayoutParams(0, -2, 1f))
-            addView(LinearLayout(context).apply {
-                orientation = VERTICAL
-                gravity = Gravity.END
-                addView(arabic, LayoutParams(-2, -2).apply { gravity = Gravity.END })
-                addView(where, LayoutParams(-2, -2).apply { gravity = Gravity.END })
-            }, LayoutParams(-2, -2))
-        }
-
-        private fun oneLine(sp: Float, color: Int) = TextView(context).apply {
-            textSize = sp
-            setTextColor(color)
-            maxLines = 1
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        }
-
-        fun bind(s: Surah) {
-            number.text = Lang.num(s.id)
-            name.text = Lang.name(s)
-            facts.text = "${Lang.meaning(s)} · ${Lang.num(s.verses)} ${Lang.t("আয়াত", "ayahs")}"
-            arabic.text = s.arabic
-            where.text = "${Lang.t("পৃ.", "p.")} ${Lang.num(s.startPage)} · ${if (s.makki) Lang.t("মক্কী", "Makki") else Lang.t("মাদানী", "Madani")}"
-            contentDescription = Lang.t("সূরা ${s.id}, ${s.bangla}, পৃষ্ঠা ${s.startPage}", "Surah ${s.id}, ${s.simple}, page ${s.startPage}")
-        }
-
-        override fun onDraw(canvas: Canvas) {
-            super.onDraw(canvas)
-            canvas.drawLine(dp(16).toFloat(), height - 1f, width - dp(20).toFloat(), height - 1f, rule)
-        }
-    }
-
-    /** A lozenge in the frame's blue: light band, paper centre, two fine rules. */
-    private inner class Lozenge : android.graphics.drawable.Drawable() {
-        private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = Theme.FRAME_LINE }
-        private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val path = android.graphics.Path()
-
-        private fun diamond(cx: Float, cy: Float, r: Float) {
-            path.reset()
-            path.moveTo(cx, cy - r); path.lineTo(cx + r, cy); path.lineTo(cx, cy + r); path.lineTo(cx - r, cy); path.close()
-        }
-
-        override fun draw(canvas: Canvas) {
-            val b = bounds
-            val cx = b.exactCenterX()
-            val cy = b.exactCenterY()
-            val r = minOf(b.width(), b.height()) / 2f - 1f
-            diamond(cx, cy, r)
-            fill.color = Theme.FRAME_FILL
-            canvas.drawPath(path, fill)
-            stroke.strokeWidth = Theme.dp(this@MainActivity, 1.2f)
-            canvas.drawPath(path, stroke)
-            diamond(cx, cy, r * 0.78f)
-            fill.color = Theme.PAPER
-            canvas.drawPath(path, fill)
-            stroke.strokeWidth = Theme.dp(this@MainActivity, 0.6f)
-            canvas.drawPath(path, stroke)
-        }
-
-        override fun setAlpha(alpha: Int) {}
-        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = android.graphics.PixelFormat.TRANSLUCENT
-    }
-
-    /** The mushaf's double blue rule, used for the number boxes and the resume card. */
-    private inner class FrameDrawable(private val thin: Boolean = false) : android.graphics.drawable.Drawable() {
-        private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; color = Theme.FRAME_LINE }
-        private val f = Paint().apply { color = if (thin) Theme.PAPER else Theme.FRAME_FILL }
-        private val inner = Paint().apply { color = Theme.PAPER }
-
-        override fun draw(canvas: Canvas) {
-            val b = bounds
-            canvas.drawRect(b, f)
-            val band = if (thin) 0f else Theme.dp(this@MainActivity, 6f)
-            if (band > 0) canvas.drawRect(b.left + band, b.top + band, b.right - band, b.bottom - band, inner)
-            p.strokeWidth = Theme.dp(this@MainActivity, if (thin) 1f else 1.4f)
-            canvas.drawRect(b.left + 1f, b.top + 1f, b.right - 1f, b.bottom - 1f, p)
-            val gap = Theme.dp(this@MainActivity, if (thin) 3f else 6f)
-            p.strokeWidth = Theme.dp(this@MainActivity, 0.7f)
-            canvas.drawRect(b.left + gap, b.top + gap, b.right - gap, b.bottom - gap, p)
-        }
-
-        override fun setAlpha(alpha: Int) {}
-        override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
-        @Deprecated("Deprecated in Java")
-        override fun getOpacity() = android.graphics.PixelFormat.OPAQUE
     }
 
     private fun dp(v: Int) = Theme.dp(this, v)
