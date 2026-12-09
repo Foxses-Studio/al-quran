@@ -20,6 +20,9 @@ object Edge {
     fun apply(activity: Activity, root: View) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
         val window = activity.window
+        // Reading decorView creates the window's views if setContentView has not run yet;
+        // without them insetsController throws (seen on a TECNO KN3, Android 15).
+        window.decorView
         window.setDecorFitsSystemWindows(false)
         @Suppress("DEPRECATION")
         window.statusBarColor = Color.TRANSPARENT
@@ -30,10 +33,12 @@ object Edge {
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
             WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
         )
+        // The root's own padding stays; the bars are added on top of it.
+        val l = root.paddingLeft; val t = root.paddingTop; val r = root.paddingRight; val b = root.paddingBottom
         root.setOnApplyWindowInsetsListener { v, insets ->
             val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
             val ime = insets.getInsets(WindowInsets.Type.ime())
-            v.setPadding(bars.left, bars.top, bars.right, max(bars.bottom, ime.bottom))
+            v.setPadding(l + bars.left, t + bars.top, r + bars.right, b + max(bars.bottom, ime.bottom))
             insets
         }
         root.requestApplyInsets()

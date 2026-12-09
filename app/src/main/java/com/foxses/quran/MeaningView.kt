@@ -59,14 +59,17 @@ class MeaningView(
     private var step = TextSize.DEFAULT
     /** Size of surah titles and the bismillah, set by show / showFlow. */
     private var titleSp = 24f
+    /** Pronunciation under the Arabic; never in the Arabic-only flowing text. */
+    private var pronounce = false
 
     fun show(number: Int, mode: Mode, mark: Mark?) {
         step = TextSize.get(context)
         titleSp = TextSize.arabicSp(step) * 0.9f
+        pronounce = Pronunciation.shown(context)
         val samePage = number == page && list.childCount > 0
         page = number
         list.removeAllViews()
-        list.setPadding(0, dp(64), 0, dp(96)) // clear of the bars
+        list.setPadding(0, dp(64), 0, dp(148)) // clear of the bars
         val surahs = Mushaf.surahs(context)
         val verses = Meaning.onPage(number)
         val markedIndex = mark?.takeIf { it.page == number }?.let { m ->
@@ -78,7 +81,8 @@ class MeaningView(
             list.addView(ayahBlock(v, mode, i == markedIndex, continued = v.startPage < number))
         }
         list.addView(TextView(context).apply {
-            text = Meaning.source(mode)
+            text = Meaning.source(mode) + if (pronounce) "\n" + Pronunciation.note() else ""
+            setLineSpacing(0f, 1.25f)
             textSize = 12f
             setTextColor(Theme.MUTED)
             gravity = Gravity.CENTER
@@ -95,6 +99,7 @@ class MeaningView(
         val samePage = number == page && list.childCount > 0
         page = number
         titleSp = sizeSp * 0.8f
+        pronounce = false
         list.removeAllViews()
         list.setPadding(0, dp(64), 0, dp(96)) // clear of the bars
         val surahs = Mushaf.surahs(context)
@@ -178,6 +183,17 @@ class MeaningView(
             setTextColor(Theme.INK)
             setPadding(0, dp(10), 0, 0)
         })
+        // The bismillah is al-Fatihah's first ayah.
+        if (s.id != 1 && s.id != 9 && pronounce) Pronunciation.of(0)?.let { addView(pronunciation(it).apply { gravity = Gravity.CENTER }) }
+    }
+
+    private fun pronunciation(line: CharSequence) = TextView(context).apply {
+        text = line
+        textSize = TextSize.translationSp(step)
+        setTextColor(Theme.FRAME_LINE)
+        textDirection = View.TEXT_DIRECTION_LTR
+        setLineSpacing(0f, 1.3f)
+        setPadding(0, 0, 0, dp(8))
     }
 
     private fun ayahBlock(v: Verse, mode: Mode, marked: Boolean, continued: Boolean): View =
@@ -214,6 +230,7 @@ class MeaningView(
                     setLineSpacing(0f, 1.25f)
                     setPadding(0, dp(4), 0, dp(8))
                 })
+                if (pronounce) Pronunciation.of(v.index)?.let { addView(pronunciation(it)) }
                 addView(TextView(context).apply {
                     text = Meaning.translation(mode, v)
                     textSize = TextSize.translationSp(step)

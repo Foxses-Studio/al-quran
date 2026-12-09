@@ -44,10 +44,14 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The last run crashed: show the error so a tester can copy it to us.
+        CrashLog.pending(this)?.let { CrashLog.show(this, it); return }
         Lang.load(this)
         // First launch: the reader picks the app's language before anything else.
         if (!Lang.chosen(this)) {
-            setContentView(languageChooser().also { Edge.apply(this, it) })
+            val chooser = languageChooser()
+            setContentView(chooser)
+            Edge.apply(this, chooser)
             return
         }
         surahs = try { Mushaf.surahs(this) } catch (e: Exception) { emptyList() }
@@ -165,7 +169,12 @@ class MainActivity : Activity() {
         }
         // Opens in the phone's browser, so the app itself still needs no internet permission.
         addView(TextView(context).apply {
-            text = "ওয়েবসাইট দেখুন  ·  Visit our website\nalquran.foxses.com"
+            // Label quiet, only the address underlined, as a link.
+            val label = "ওয়েবসাইট দেখুন  ·  Visit our website\n"
+            text = android.text.SpannableString(label + "alquran.foxses.com").apply {
+                setSpan(android.text.style.ForegroundColorSpan(Theme.MUTED), 0, label.length, 0)
+                setSpan(android.text.style.UnderlineSpan(), label.length, length, 0)
+            }
             textSize = 14f
             setTextColor(Theme.FRAME_LINE)
             gravity = Gravity.CENTER
@@ -173,7 +182,6 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(14), dp(12), dp(14))
             isClickable = true
             background = Theme.press(context)
-            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
             contentDescription = "Visit our website alquran.foxses.com"
             setOnClickListener { openWebsite() }
         }, LinearLayout.LayoutParams(-2, -2).apply { setMargins(0, dp(10), 0, 0) })

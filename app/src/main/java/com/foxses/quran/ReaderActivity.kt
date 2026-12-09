@@ -65,6 +65,7 @@ class ReaderActivity : Activity() {
         else meaning.show(n, mode, mark)
     }
     private val modeTabs = HashMap<Mode, TextView>()
+    private lateinit var pronounceSwitch: android.widget.Switch
     private var mode = Mode.ARABIC
     private var currentPage = 1
     private var barsShown = true
@@ -114,6 +115,7 @@ class ReaderActivity : Activity() {
         Thread {
             Mushaf.load(this)
             Meaning.load(this, mode)
+            Pronunciation.load(this)
             runOnUiThread {
                 if (isFinishing) return@runOnUiThread
                 ready = true
@@ -129,6 +131,7 @@ class ReaderActivity : Activity() {
 
     private fun applyMode() {
         for ((m, tab) in modeTabs) styleTab(tab, m == mode)
+        pronounceSwitch.visibility = if (mode == Mode.ARABIC) View.GONE else View.VISIBLE
         val mark = shownMark()
         if (mode == Mode.ARABIC && !largeArabic()) {
             meaning.visibility = View.INVISIBLE
@@ -150,6 +153,16 @@ class ReaderActivity : Activity() {
         Thread {
             Meaning.load(this, m)
             runOnUiThread { if (!isFinishing) applyMode() }
+        }.start()
+    }
+
+    /** Pronunciation on or off, remembered; the page is redrawn once the text is read. */
+    private fun setPronunciation(on: Boolean) {
+        Pronunciation.setShown(this, on)
+        if (!ready) return
+        Thread {
+            Pronunciation.load(this)
+            runOnUiThread { if (!isFinishing && mode != Mode.ARABIC) showText(currentPage, shownMark()) }
         }.start()
     }
 
@@ -223,6 +236,19 @@ class ReaderActivity : Activity() {
             addView(pageInfo, LinearLayout.LayoutParams(0, -2, 1f))
             addView(larger, LinearLayout.LayoutParams(dp(48), dp(44)))
         }, LinearLayout.LayoutParams(-1, -2))
+
+        // Only with the meaning: the mushaf page itself stays as printed.
+        pronounceSwitch = android.widget.Switch(context).apply {
+            text = Lang.t("উচ্চারণ (ইংরেজি অক্ষরে)", "Pronunciation")
+            textSize = 14f
+            setTextColor(Theme.INK)
+            minHeight = dp(44)
+            setPadding(dp(4), 0, 0, 0)
+            isChecked = Pronunciation.shown(context)
+            visibility = if (mode == Mode.ARABIC) View.GONE else View.VISIBLE
+            setOnCheckedChangeListener { _, on -> setPronunciation(on) }
+        }
+        addView(pronounceSwitch, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(6) })
 
         val strip = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
