@@ -45,3 +45,14 @@ commit and push. The "Coming soon" box becomes the Google Play link.
 ## Vercel
 
 The same folder deploys to Vercel: static pages plus `api/feedback.js` (a Vercel function doing the job of `njs/feedback.js`). `vercel.json` adds the security headers and the trailing-slash redirects. Project settings: Root Directory `website`, Framework Preset **Other**, no build command; Environment Variable `DISCORD_WEBHOOK`. On Vercel the rate limit is per running instance only.
+
+## The `website` branch
+
+The `website` branch holds only this folder, at its root, for hosts that deploy a
+branch (Vercel: Production Branch `website`, Root Directory empty). It is made from
+`main`; never edit it directly. After committing website changes on `main`:
+
+```
+git subtree split --prefix website -b website   # first time; later: git branch -f website $(git subtree split --prefix website)
+git push origin refs/heads/website
+```
