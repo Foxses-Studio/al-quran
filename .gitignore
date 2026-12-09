@@ -9,3 +9,8 @@ keystore/
 dist/
 tools/.cache/
 .claude/
+
+# Secrets: Quran Foundation credentials and any server environment.
+.env
+.env.*
+!.env.example

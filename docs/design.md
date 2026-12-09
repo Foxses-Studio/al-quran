@@ -85,7 +85,7 @@ v1-এ শুধু কাগজ (light)। Dark পৃষ্ঠা Optional fea
 | Surah row | ডানে আরবি নাম, বামে নম্বর + বাংলা নাম + আয়াত; নিচে hairline (ruled-line ভাষা) |
 | Bars (reader) | উপরে-নিচে কাগজ-রঙা bar, hairline সীমা; ট্যাপে দেখা যায় |
 | Search | নিচে ডানে ৫৬dp গোল বোতাম (FRAME_LINE ভরাট, কাগজ-রঙা আঁকা লেন্স); চাপলে নিচে কাগজ-রঙা bar, উপরে নীল রেখা, বাঁয়ে লেন্স, ডানে ✕ |
-| App icon | Vector, কাগজ-রঙা পটে মুসহাফের পৃষ্ঠা: নীল দুই-রেখার ফ্রেম ও রম্বস-নকশা, পাঁচটা কালো লেখার লাইন (শব্দের ফাঁকসহ, শেষটা ছোট মাঝখানে), উপরে লাল ফিতা। সব safe zone-এ (r=৩৩) — 1.4। (1.2–1.3-এর artwork icon বাদ) |
+| App icon / logo (2.2) | Shahriar-এর logo (docs/play-store/logo-source.png): সবুজ অলংকৃত বৃত্ত, রেহালের উপর খোলা কুরআন, القرآن الكريم, THE HOLY QURAN। Launcher-এ adaptive icon-এর background bitmap, safe circle-এর ভেতরে ছোট করে; ভাষা বাছাই screen-এ logo_art.png |
 | Language chooser | প্রথমবার: মাঝখানে মুসহাফ-পৃষ্ঠা emblem, القرآن الكريم, "ভাষা বেছে নিন · Choose your language", দুটো পূর্ণ-প্রস্থ নীল-রেখার বোতাম (বাংলা / English) |
 | Language switch | শিরোনাম القرآن الكريم-এর একই লাইনে শুরুতে: নীল globe icon + অন্য ভাষার নাম, border নেই (1.9) |
 | Surah row (1.9) | বাঁয়ে ৪৪dp রম্বস (ফ্রেমের নকশা: হালকা নীল ফিতা, কাগজ-রঙা মাঝ, দুই সরু রেখা) ভেতরে নম্বর; মাঝে নাম 16sp bold + অর্থ · আয়াত 13sp; ডানে আরবি নাম 23sp, নিচে পৃষ্ঠা · মক্কী/মাদানী 12sp; প্রতিটা লাইন এক লাইনে (ellipsize) |

@@ -68,7 +68,6 @@ class MainActivity : Activity() {
             visibility = View.GONE
         }
         list.addFooterView(empty, null, false)
-        list.addFooterView(credits(), null, false)
         list.adapter = adapter
         list.setOnItemClickListener { _, _, position, _ ->
             val s = shown.getOrNull(position - list.headerViewsCount) ?: return@setOnItemClickListener
@@ -102,36 +101,17 @@ class MainActivity : Activity() {
     }
 
     /**
-     * Shown once, on first launch: the page emblem, the Quran's name, and the two
-     * languages, each written in itself.
+     * Shown once, on first launch: the page emblem, the Quran's name, the two
+     * languages, each written in itself, and a link to the website, where the
+     * sources and credits are listed.
      */
-    /**
-     * Sources and credits under the list, as the Quran Foundation terms and the
-     * translations' publishers ask; also the version and the app's promises.
-     */
-    private fun credits(): View = TextView(this).apply {
-        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
-        text = Lang.t(
-            "উৎস: কুরআনের লেখা, ইন্দো-পাক ১৬ লাইনের বিন্যাস ও font — Quran.com। Quran data provided by Quran Foundation (quran.foundation)।\n" +
-                "বাংলা অনুবাদ: তাইসীরুল কুরআন (তাওহীদ পাবলিকেশন্স)। ইংরেজি অনুবাদ: Saheeh International।\n\n" +
-                "আল কুরআন $version · Foxses Studio\nকোনো বিজ্ঞাপন নেই, কোনো তথ্য সংগ্রহ নেই, internet ছাড়াই চলে।",
-            "Sources: Quran text, IndoPak 16-line layout and font — Quran.com. Quran data provided by Quran Foundation (quran.foundation).\n" +
-                "Bangla translation: Taisirul Quran (Tawheed Publication). English translation: Saheeh International.\n\n" +
-                "Al Quran $version · Foxses Studio\nNo ads, no data collected, works without internet.",
-        )
-        textSize = 12f
-        setTextColor(Theme.MUTED)
-        setLineSpacing(0f, 1.25f)
-        setPadding(dp(20), dp(24), dp(20), dp(16))
-    }
-
     private fun languageChooser(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         gravity = Gravity.CENTER
         setBackgroundColor(Theme.PAPER)
         setPadding(dp(32), dp(32), dp(32), dp(32))
-        addView(View(context).apply { background = getDrawable(R.drawable.ic_launcher_foreground) },
-            LinearLayout.LayoutParams(dp(120), dp(120)))
+        addView(View(context).apply { background = getDrawable(R.drawable.logo_art) },
+            LinearLayout.LayoutParams(dp(160), dp(160)))
         addView(TextView(context).apply {
             text = "القرآن الكريم"
             typeface = Theme.quran(context)
@@ -160,6 +140,26 @@ class MainActivity : Activity() {
                     recreate()
                 }
             }, LinearLayout.LayoutParams(-1, dp(60)).apply { setMargins(0, 0, 0, dp(14)) })
+        }
+        // Opens in the phone's browser, so the app itself still needs no internet permission.
+        addView(TextView(context).apply {
+            text = "ওয়েবসাইট দেখুন  ·  Visit our website\nalquran.foxses.com"
+            textSize = 14f
+            setTextColor(Theme.FRAME_LINE)
+            gravity = Gravity.CENTER
+            setLineSpacing(0f, 1.3f)
+            setPadding(dp(12), dp(14), dp(12), dp(14))
+            isClickable = true
+            background = context.getDrawable(android.R.drawable.list_selector_background)
+            paintFlags = paintFlags or android.graphics.Paint.UNDERLINE_TEXT_FLAG
+            contentDescription = "Visit our website alquran.foxses.com"
+            setOnClickListener { openWebsite() }
+        }, LinearLayout.LayoutParams(-2, -2).apply { setMargins(0, dp(10), 0, 0) })
+    }
+
+    private fun openWebsite() {
+        runCatching {
+            startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("https://alquran.foxses.com/")))
         }
     }
 

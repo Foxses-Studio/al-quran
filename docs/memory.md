@@ -42,7 +42,7 @@ phone-এ পরীক্ষা · দরকার হলে text size/ink ঠ�
 
 ## Open Decisions
 
-| ⚠️ Quran Foundation terms: build-time bundle নিষেধ; অনুবাদের অধিকার প্রকাশকের | **Shahriar বেছেছেন: Quran Foundation-কে লেখা** (2026-12-02); খসড়া `docs/play-store/email-quran-foundation.md` | উত্তরের অপেক্ষা — production-এর আগে |
+| ⚠️ Quran Foundation terms: build-time bundle নিষেধ; অনুবাদের অধিকার প্রকাশকের | Quran Foundation-এর উত্তর (2026-12-02): **build-time bundle নয়** (font ছাড়া); **Content Sync দিয়ে হ্যাঁ** — mushafs:7, quran_core:1, দুটো অনুবাদ সেখানে আছে; প্রথম চালুতে নামানো, online থাকলে ৭ দিনে sync, বেশিদিন offline হলে শেষ copy রাখা যায়; credential গোপন, তাই ছোট backend লাগবে। Font bundle করা যায় — Developer Console account + credit "Quran fonts provided by Quran Foundation"। api.qurancdn.com 1 Dec 2026 থেকে deprecated → apis.quran.foundation/content/api/v4 | বিকল্প: Content Sync + নিজের backend (সুপারিশ) · খোলা license-এর উৎস (IndoPak ১৬ লাইন হারাবে) — Shahriar-এর সিদ্ধান্ত বাকি |
 
 | প্রশ্ন | বিকল্প | সুপারিশ |
 |---|---|---|
@@ -76,6 +76,8 @@ phone-এ পরীক্ষা · দরকার হলে text size/ink ঠ�
 | A23 | Play Store: নাম Al Quran, targetSdk 36, AAB, versionCode 20 / 2.0 | Shahriar: Play-তে দেবেন; Google: নতুন app API 36 (৩১ আগস্ট ২০২৬ থেকে) | Shahriar / Google |
 | A25 | Website v2: hero = খোলা মুসহাফ (পৃ. ২০৯ ডানে, ২১০ বামে, মাঝে ভাঁজ); "শীঘ্রই" box-এর বদলে শান্ত লেখা (চাপা যায় না এমন button নয়); নতুন section — app-এর আসল সূরা তালিকা (data থেকে) | Shahriar: "design aro better" | Shahriar / Claude |
 | A24 | Website alquran.foxses.com: static HTML/CSS, nginx Docker, Coolify; app-এর brand (কাগজ, ফ্রেম, রম্বস band, ফিতা); "Coming soon" যতদিন Play-তে নেই | Shahriar: পুরো website, domain দেবেন | Shahriar |
+| A26 | App-এর তালিকার নিচের উৎস/credit লেখা সরানো; প্রথমবারের ভাষা বাছাই screen-এ website-এর link (browser-এ খোলে, internet permission লাগে না); সব credit website-এর /credits/ পাতায় | Shahriar (2026-12-09): "আমি তাদের সাথে কথা বলছি" | Shahriar |
+| A27 | Logo = Shahriar-এর দেওয়া ছবি (2026-12-09); Claude-এর আঁকা পৃষ্ঠা/রেহাল vector logo বাদ | Shahriar | Shahriar |
 | A18 | বড় অক্ষর: পাতলা margin + ৬৫-percentile; landscape = পৃষ্ঠা প্রস্থ×১.৫৫ ও scroll; অর্থ mode-এ অ−/অ+ | মুসহাফের ১৬ লাইন ভাঙা যায় না, তাই প্রস্থই সীমা | Shahriar (চাহিদা), Claude (উপায়) |
 | A12 | অনুবাদ: বাংলা তাইসীরুল কুরআন, English Saheeh International | প্রচলিত; Shahriar চাইলে বদলানো যায় (fetch-data.mjs-এর TRANSLATIONS) | Claude |
 

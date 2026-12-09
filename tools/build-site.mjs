@@ -40,15 +40,15 @@ const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
 const bnNum = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[d]);
 const esc = (s) => s.replace(/&(?!nbsp;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-// The app icon, small: a mushaf page with its frame, lines of text and the ribbon.
-const MARK = `<svg viewBox="30 22 48 58" aria-hidden="true"><path d="M34,30h40v48h-40z" fill="#BFDDEB" stroke="#3E7FA6" stroke-width="2.4"/><path d="M39,35h30v38h-30z" fill="#FBF7EC" stroke="#3E7FA6" stroke-width="1.2"/><path d="M43,42H52M55,42H65M43,49H47M50,49H65M43,56H58M61,56H65M43,63H50M53,63H65M49,69H59" stroke="#2A2A2A" stroke-width="2.4" stroke-linecap="round"/><path d="M61,24h6v26l-3,-3.5l-3,3.5z" fill="#B0302A"/></svg>`;
+// The app logo, small, beside the name.
+const MARK = (root) => `<img src="${root}assets/img/logo-128.png" width="30" height="30" alt="">`;
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const LOZENGE = `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1L43 22L22 43L1 22Z" fill="#BFDDEB" stroke="#3E7FA6" stroke-width="1.2"/><path d="M22 5.6L38.4 22L22 38.4L5.6 22Z" fill="#FBF7EC" stroke="#3E7FA6" stroke-width=".6"/></svg>`;
 const RIBBON = `<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M0 0h12v22l-6-5-6 5z" fill="#B0302A"/></svg>`;
 
 const T = {
   en: {
-    lang: "en", root: "", other: "bn/", otherLabel: "বাংলা", privacy: "privacy/", terms: "terms/",
+    lang: "en", root: "", other: "bn/", otherLabel: "বাংলা", privacy: "privacy/", terms: "terms/", credits: "credits/", navCredits: "Credits", allCredits: "All credits",
     num: (n) => String(n),
     name: (s) => s.latin, meaningOf: (s) => s.meaningEn,
     title: "Al Quran — the IndoPak 16-line mushaf on your phone",
@@ -88,7 +88,7 @@ const T = {
     contact: "Contact",
   },
   bn: {
-    lang: "bn", root: "../", other: "../", otherLabel: "English", privacy: "../privacy/", terms: "../terms/",
+    lang: "bn", root: "../", other: "../", otherLabel: "English", privacy: "../privacy/", terms: "../terms/", credits: "../credits/#bn", navCredits: "কৃতজ্ঞতা", allCredits: "সব উৎস ও কৃতজ্ঞতা",
     num: bnNum,
     name: (s) => s.nameBn, meaningOf: (s) => s.meaningBn,
     title: "আল কুরআন — ইন্দো-পাক ১৬ লাইনের মুসহাফ, আপনার ফোনে",
@@ -181,8 +181,9 @@ function page(t) {
 <div class="band"></div>
 <div class="wrap wide">
   <header class="top">
-    <a class="brand" href="./">${MARK}<span>${t.lang === "en" ? "Al Quran" : "আল কুরআন"}</span></a>
+    <a class="brand" href="./">${MARK(t.root)}<span>${t.lang === "en" ? "Al Quran" : "আল কুরআন"}</span></a>
     <nav>
+      <a href="${t.credits}">${t.navCredits}</a>
       <a href="${t.privacy}">${t.navPrivacy}</a>
       <a href="${t.terms}">${t.navTerms}</a>
       <a href="${t.other}" hreflang="${t.lang === "en" ? "bn" : "en"}" lang="${t.lang === "en" ? "bn" : "en"}">${t.otherLabel}</a>
@@ -259,6 +260,7 @@ ${t.facts.map(([a, b]) => `      <li><b>${a}</b> <span>${b}</span></li>`).join("
   <div class="wrap sources">
     <p class="kicker">${t.sourcesTitle}</p>
 ${t.sources.map((s) => `    <p>${s}</p>`).join("\n")}
+    <p><a href="${t.credits}">${t.allCredits} →</a></p>
   </div>
 </section>
 
@@ -266,6 +268,7 @@ ${t.sources.map((s) => `    <p>${s}</p>`).join("\n")}
 <footer>
   <div class="wrap row">
     <span class="grow">${t.footer} © 2026</span>
+    <a href="${t.credits}">${t.navCredits}</a>
     <a href="${t.privacy}">${t.navPrivacy}</a>
     <a href="${t.terms}">${t.navTerms}</a>
     <a href="mailto:${CONTACT}">${t.contact}</a>
