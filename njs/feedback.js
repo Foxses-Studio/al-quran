@@ -5,7 +5,7 @@
 
 const TYPES = {
   bug:   { title: "Problem",                 color: 0xB0302A },
-  idea:  { title: "Suggestion",              color: 0x3E7FA6 },
+  idea:  { title: "Suggestion",              color: 0x0F5C34 },
   text:  { title: "Text or meaning error",   color: 0xB8952E },
   other: { title: "Other",                   color: 0x6B6455 },
 };
