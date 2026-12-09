@@ -77,6 +77,7 @@ phone-এ পরীক্ষা · দরকার হলে text size/ink ঠ�
 | A25 | Website v2: hero = খোলা মুসহাফ (পৃ. ২০৯ ডানে, ২১০ বামে, মাঝে ভাঁজ); "শীঘ্রই" box-এর বদলে শান্ত লেখা (চাপা যায় না এমন button নয়); নতুন section — app-এর আসল সূরা তালিকা (data থেকে) | Shahriar: "design aro better" | Shahriar / Claude |
 | A24 | Website alquran.foxses.com: static HTML/CSS, nginx Docker, Coolify; app-এর brand (কাগজ, ফ্রেম, রম্বস band, ফিতা); "Coming soon" যতদিন Play-তে নেই | Shahriar: পুরো website, domain দেবেন | Shahriar |
 | A26 | App-এর তালিকার নিচের উৎস/credit লেখা সরানো; প্রথমবারের ভাষা বাছাই screen-এ website-এর link (browser-এ খোলে, internet permission লাগে না); সব credit website-এর /credits/ পাতায় | Shahriar (2026-12-09): "আমি তাদের সাথে কথা বলছি" | Shahriar |
+| A28 | Website feedback form → Discord webhook via nginx njs relay; webhook only in Coolify env DISCORD_WEBHOOK (2026-12-09) | Shahriar | Claude |
 | A27 | Logo = Shahriar-এর দেওয়া ছবি (2026-12-09); Claude-এর আঁকা পৃষ্ঠা/রেহাল vector logo বাদ | Shahriar | Shahriar |
 | A18 | বড় অক্ষর: পাতলা margin + ৬৫-percentile; landscape = পৃষ্ঠা প্রস্থ×১.৫৫ ও scroll; অর্থ mode-এ অ−/অ+ | মুসহাফের ১৬ লাইন ভাঙা যায় না, তাই প্রস্থই সীমা | Shahriar (চাহিদা), Claude (উপায়) |
 | A12 | অনুবাদ: বাংলা তাইসীরুল কুরআন, English Saheeh International | প্রচলিত; Shahriar চাইলে বদলানো যায় (fetch-data.mjs-এর TRANSLATIONS) | Claude |

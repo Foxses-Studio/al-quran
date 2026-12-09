@@ -41,14 +41,14 @@ const bnNum = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[d]);
 const esc = (s) => s.replace(/&(?!nbsp;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // The app logo, small, beside the name.
-const MARK = (root) => `<img src="${root}assets/img/logo-128.png" width="30" height="30" alt="">`;
+const MARK = (root) => `<img src="${root}assets/img/logo-128.png" width="44" height="44" alt="">`;
 const PLAY = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
 const LOZENGE = `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 1L43 22L22 43L1 22Z" fill="#BFDDEB" stroke="#3E7FA6" stroke-width="1.2"/><path d="M22 5.6L38.4 22L22 38.4L5.6 22Z" fill="#FBF7EC" stroke="#3E7FA6" stroke-width=".6"/></svg>`;
 const RIBBON = `<svg viewBox="0 0 12 22" aria-hidden="true"><path d="M0 0h12v22l-6-5-6 5z" fill="#B0302A"/></svg>`;
 
 const T = {
   en: {
-    lang: "en", root: "", other: "bn/", otherLabel: "বাংলা", privacy: "privacy/", terms: "terms/", credits: "credits/", navCredits: "Credits", allCredits: "All credits",
+    lang: "en", root: "", other: "bn/", otherLabel: "বাংলা", privacy: "privacy/", terms: "terms/", credits: "credits/", navCredits: "Credits", feedback: "feedback/", navFeedback: "Feedback", allCredits: "All credits",
     num: (n) => String(n),
     name: (s) => s.latin, meaningOf: (s) => s.meaningEn,
     title: "Al Quran — the IndoPak 16-line mushaf on your phone",
@@ -88,7 +88,7 @@ const T = {
     contact: "Contact",
   },
   bn: {
-    lang: "bn", root: "../", other: "../", otherLabel: "English", privacy: "../privacy/", terms: "../terms/", credits: "../credits/#bn", navCredits: "কৃতজ্ঞতা", allCredits: "সব উৎস ও কৃতজ্ঞতা",
+    lang: "bn", root: "../", other: "../", otherLabel: "English", privacy: "../privacy/", terms: "../terms/", credits: "../credits/#bn", navCredits: "কৃতজ্ঞতা", feedback: "feedback/", navFeedback: "মতামত", allCredits: "সব উৎস ও কৃতজ্ঞতা",
     num: bnNum,
     name: (s) => s.nameBn, meaningOf: (s) => s.meaningBn,
     title: "আল কুরআন — ইন্দো-পাক ১৬ লাইনের মুসহাফ, আপনার ফোনে",
@@ -186,6 +186,7 @@ function page(t) {
       <a href="${t.credits}">${t.navCredits}</a>
       <a href="${t.privacy}">${t.navPrivacy}</a>
       <a href="${t.terms}">${t.navTerms}</a>
+      <a href="${t.feedback}">${t.navFeedback}</a>
       <a href="${t.other}" hreflang="${t.lang === "en" ? "bn" : "en"}" lang="${t.lang === "en" ? "bn" : "en"}">${t.otherLabel}</a>
     </nav>
   </header>
@@ -271,6 +272,7 @@ ${t.sources.map((s) => `    <p>${s}</p>`).join("\n")}
     <a href="${t.credits}">${t.navCredits}</a>
     <a href="${t.privacy}">${t.navPrivacy}</a>
     <a href="${t.terms}">${t.navTerms}</a>
+    <a href="${t.feedback}">${t.navFeedback}</a>
     <a href="mailto:${CONTACT}">${t.contact}</a>
   </div>
 </footer>

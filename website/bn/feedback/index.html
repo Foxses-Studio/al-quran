@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মতামত — আল কুরআন</title>
+<meta name="description" content="আল কুরআন অ্যাপের কোনো সমস্যা, লেখা বা অর্থের ভুল, অথবা কোনো পরামর্শ আমাদের জানান।">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="../../favicon.png">
+<link rel="alternate" hreflang="en" href="../../feedback/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/feedback.js" defer></script>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img src="../../assets/img/logo-128.png" width="44" height="44" alt=""><span>আল কুরআন</span></a>
+    <nav>
+      <a href="../../credits/#bn">কৃতজ্ঞতা</a>
+      <a href="../../privacy/#bn">গোপনীয়তা</a>
+      <a href="../../terms/#bn">শর্তাবলি</a>
+      <a href="./" aria-current="page">মতামত</a>
+      <a href="../../feedback/" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>মতামত</h1>
+    <p class="meta">কোনো সমস্যা পেয়েছেন, লেখা বা অর্থে ভুল দেখেছেন, অথবা কোনো পরামর্শ আছে? এখানে লিখুন। সরাসরি অ্যাপের নির্মাতাদের কাছে পৌঁছাবে।</p>
+
+    <form class="fb" id="fb" novalidate
+      data-lang="bn" data-sending="পাঠানো হচ্ছে…" data-e-message="অনুগ্রহ করে কয়েকটা শব্দ লিখুন।" data-e-email="ইমেইল ঠিকানাটা ঠিক মনে হচ্ছে না।"
+      data-e-limit="এখান থেকে এইমাত্র অনেকগুলো বার্তা এসেছে। এক মিনিট পরে আবার চেষ্টা করুন।" data-e-fail="পাঠানো গেল না। আবার চেষ্টা করুন, অথবা লিখুন &lt;a href=&quot;mailto:support@foxses.com&quot;>support@foxses.com&lt;/a>-এ।">
+      <fieldset class="kind">
+        <legend>কী বিষয়ে লিখছেন?</legend>
+        <label><input type="radio" name="type" value="bug" checked><span>অ্যাপে কোনো সমস্যা</span></label>
+        <label><input type="radio" name="type" value="text"><span>লেখা বা অর্থে ভুল</span></label>
+        <label><input type="radio" name="type" value="idea"><span>পরামর্শ</span></label>
+        <label><input type="radio" name="type" value="other"><span>অন্য কিছু</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="fb-message">আপনার কথা</label>
+        <p class="hint" id="fb-message-hint">কোনো আয়াত নিয়ে হলে সূরা ও আয়াত নম্বর লিখুন, যেমন ২:২৫৫।</p>
+        <textarea id="fb-message" name="message" rows="7" maxlength="2000" required aria-describedby="fb-message-hint fb-message-err"></textarea>
+        <p class="err" id="fb-message-err" hidden></p>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label for="fb-name">নাম <small>ঐচ্ছিক</small></label>
+          <input id="fb-name" name="name" type="text" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fb-email">ইমেইল <small>ঐচ্ছিক</small></label>
+          <input id="fb-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="fb-email-hint fb-email-err">
+          <p class="hint" id="fb-email-hint">উত্তর পেতে চাইলে তবেই দিন।</p>
+          <p class="err" id="fb-email-err" hidden></p>
+        </div>
+      </div>
+
+      <div class="field narrow">
+        <label for="fb-device">ফোনের মডেল <small>ঐচ্ছিক</small></label>
+        <input id="fb-device" name="device" type="text" maxlength="80" placeholder="যেমন Samsung Galaxy A15" autocomplete="off">
+      </div>
+
+      <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="send">
+        <button type="submit" class="play">পাঠান</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="aside">এই ফর্মে আপনি যা লেখেন, শুধু সেটুকুই আমরা পাই। <a href="../../privacy/#bn">গোপনীয়তা নীতি</a> দেখুন।</p>
+    </form>
+
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <p>ধন্যবাদ। আপনার বার্তা আমাদের কাছে পৌঁছেছে।</p>
+      <button type="button" class="linkish" id="fb-again">আরেকটা পাঠান</button>
+    </div>
+  </main>
+</div>
+<div class="band"></div>
+<footer>
+  <div class="wrap row">
+    <span class="grow">আল কুরআন — Foxses Studio-র তৈরি। © ২০২৬</span>
+    <a href="../">প্রথম পাতা</a>
+    <a href="../../privacy/#bn">গোপনীয়তা</a>
+    <a href="../../terms/#bn">শর্তাবলি</a>
+  </div>
+</footer>
+</body>
+</html>
