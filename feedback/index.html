@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — Al Quran</title>
+<meta name="description" content="Tell the Al Quran team about a problem, an error in the text or meaning, or an idea.">
+<meta name="theme-color" content="#FBF7EC">
+<link rel="icon" href="../favicon.png">
+<link rel="alternate" hreflang="bn" href="../bn/feedback/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/feedback.js" defer></script>
+</head>
+<body>
+<div class="band"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../"><img src="../assets/img/logo-128.png" width="44" height="44" alt=""><span>Al Quran</span></a>
+    <nav>
+      <a href="../credits/">Credits</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="./" aria-current="page">Feedback</a>
+      <a href="../bn/feedback/" lang="bn">বাংলা</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>Feedback</h1>
+    <p class="meta">Found a problem, an error in the text or its meaning, or have an idea? Write it here. It goes straight to the people who make the app.</p>
+
+    <form class="fb" id="fb" novalidate
+      data-lang="en" data-sending="Sending…" data-e-message="Please write a few words." data-e-email="This email address doesn’t look right."
+      data-e-limit="Too many messages from here just now. Please try again in a minute." data-e-fail="It could not be sent. Please try again, or write to &lt;a href=&quot;mailto:support@foxses.com&quot;>support@foxses.com&lt;/a>.">
+      <fieldset class="kind">
+        <legend>What is it about?</legend>
+        <label><input type="radio" name="type" value="bug" checked><span>A problem in the app</span></label>
+        <label><input type="radio" name="type" value="text"><span>An error in the text or meaning</span></label>
+        <label><input type="radio" name="type" value="idea"><span>A suggestion</span></label>
+        <label><input type="radio" name="type" value="other"><span>Something else</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="fb-message">Your message</label>
+        <p class="hint" id="fb-message-hint">About an ayah? Please add the surah and ayah number, e.g. 2:255.</p>
+        <textarea id="fb-message" name="message" rows="7" maxlength="2000" required aria-describedby="fb-message-hint fb-message-err"></textarea>
+        <p class="err" id="fb-message-err" hidden></p>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label for="fb-name">Name <small>optional</small></label>
+          <input id="fb-name" name="name" type="text" maxlength="80" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="fb-email">Email <small>optional</small></label>
+          <input id="fb-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="fb-email-hint fb-email-err">
+          <p class="hint" id="fb-email-hint">Only if you would like a reply.</p>
+          <p class="err" id="fb-email-err" hidden></p>
+        </div>
+      </div>
+
+      <div class="field narrow">
+        <label for="fb-device">Phone model <small>optional</small></label>
+        <input id="fb-device" name="device" type="text" maxlength="80" placeholder="e.g. Samsung Galaxy A15" autocomplete="off">
+      </div>
+
+      <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="send">
+        <button type="submit" class="play">Send</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="aside">We receive only what you write in this form. Read the <a href="../privacy/">privacy policy</a>.</p>
+    </form>
+
+    <div class="fb-done" id="fb-done" tabindex="-1" hidden>
+      <p>Thank you. Your message has reached us.</p>
+      <button type="button" class="linkish" id="fb-again">Send another</button>
+    </div>
+  </main>
+</div>
+<div class="band"></div>
+<footer>
+  <div class="wrap row">
+    <span class="grow">Al Quran is made by Foxses Studio. © 2026</span>
+    <a href="../">Home</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../terms/">Terms</a>
+  </div>
+</footer>
+</body>
+</html>

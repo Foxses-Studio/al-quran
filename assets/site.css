@@ -61,8 +61,8 @@ h1, h2 { text-wrap: balance; }
 
 /* Header */
 .top { display: flex; align-items: center; gap: 24px; padding: 18px 0; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 19px; }
-.brand svg, .brand img { width: 30px; height: 30px; flex: none; border-radius: 50%; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 21px; }
+.brand svg, .brand img { width: 44px; height: 44px; flex: none; border-radius: 50%; }
 .top nav { margin-left: auto; display: flex; gap: 22px; font-size: 16px; }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }
@@ -258,4 +258,53 @@ footer .row .grow { margin-right: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Feedback form: fields drawn like the app's framed boxes — a fine blue rule on paper. */
+.fb { margin-top: 8px; }
+.fb fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+.fb legend, .fb label { font-weight: 600; color: var(--ink); }
+.fb legend { padding: 0; margin: 0 0 10px; }
+.fb small { font-weight: 400; color: var(--muted); font-size: 0.85em; }
+.kind { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kind legend { grid-column: 1 / -1; }
+.kind label { position: relative; display: block; font-weight: 400; cursor: pointer; }
+.kind input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.kind span {
+  display: block; padding: 12px 14px; border: 1.5px solid var(--rule); background: var(--paper);
+  color: var(--ink-soft); line-height: 1.35;
+}
+.kind label:hover span { border-color: var(--frame); }
+.kind input:checked + span {
+  border-color: var(--frame); background: var(--frame-fill); color: var(--ink);
+  outline: 1px solid var(--frame); outline-offset: 2px;
+}
+.kind input:focus-visible + span { outline: 2px solid var(--frame); outline-offset: 3px; }
+.field { margin: 0 0 22px; }
+.field > label { display: block; margin-bottom: 4px; }
+.field .hint { margin: 0 0 8px; font-size: 15px; color: var(--muted); }
+.field input + .hint { margin: 6px 0 0; }
+.fb input[type=text], .fb input[type=email], .fb textarea {
+  display: block; width: 100%; box-sizing: border-box; font: inherit; color: var(--ink);
+  background: #FFFDF6; border: 1.5px solid var(--rule); border-radius: 0; padding: 11px 12px;
+}
+.fb textarea { resize: vertical; min-height: 9.5em; line-height: 1.6; }
+.fb input:focus, .fb textarea:focus { outline: none; border-color: var(--frame); box-shadow: 0 0 0 1px var(--frame); }
+.fb [aria-invalid=true] { border-color: var(--mark); }
+.fb .err { margin: 6px 0 0; color: var(--mark); font-size: 15px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+.field.narrow { max-width: calc(50% - 9px); }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.send { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 30px 0 18px; }
+.send .play { font: inherit; font-weight: 600; cursor: pointer; }
+.send .play:disabled { opacity: 0.7; cursor: progress; }
+.status { margin: 0; color: var(--muted); }
+.status.bad { color: var(--mark); }
+.fb-done { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 22px 0; margin-top: 8px; outline: none; }
+.fb-done p { margin: 0 0 10px; font-size: 20px; color: var(--ink); }
+.fb-done p::before { content: ""; display: inline-block; width: 10px; height: 22px; margin-right: 12px; vertical-align: -3px; background: var(--mark); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.linkish { font: inherit; color: var(--frame); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .kind, .pair { grid-template-columns: 1fr; }
+  .field.narrow { max-width: none; }
 }
